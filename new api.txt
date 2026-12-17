@@ -1,0 +1,20 @@
+
+import java.util.*;
+
+public class Main{
+    public static void main(String[]args){
+    Scanner sc= new Scanner(System.in);
+    
+       String student= sc.nextLine();
+       int rollno = sc.nextInt();
+       
+       String email= sc.nextLine();
+       id(student, rollno ,email);
+    }
+public static int id(String student,int rollno,String email){
+System.out.println("Student: " + student);
+System.out.println("Roll No: " + rollno);
+System.out.println("email: " + student+"@gmail.com");
+    return rollno;
+    }
+  }
