@@ -1,14 +1,20 @@
 package com.example.demo;
 
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.List;
+
 @SpringBootApplication
 @RestController
 public class DemoApplication {
+    
+    @Autowired
+    private PatternRepository repository;
 
     public static void main(String[] args) {
         SpringApplication.run(DemoApplication.class, args);
@@ -32,6 +38,13 @@ public class DemoApplication {
             result.append("\n");
         }
 
-        return result.toString();
+        String output = result.toString();
+        repository.save(new PatternRecord(a, b, output));
+        return output;
+    }
+
+    @GetMapping("/history")
+    public List<PatternRecord> getHistory() {
+        return repository.findAll();
     }
 }
