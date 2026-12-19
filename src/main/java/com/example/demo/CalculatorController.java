@@ -24,12 +24,12 @@ public class CalculatorController {
             case 1:
                 response.put("operation", "Addition");
                 response.put("result", a + b);
-                response.put( "Break The Mould👍");
+                response.put("", "Break The Mould👍");
                 break;
             case 2:
                 response.put("operation", "Subtraction");
                 response.put("result", a - b);
-                response.put("It Seems to me");
+                response.put("","It Seems to me");
                 break;
             case 3:
                 response.put("operation", "Division");
@@ -37,13 +37,13 @@ public class CalculatorController {
                     response.put("error", "Invalid division");
                 } else {
                     response.put("result", a / b);
-                    response.put( "Take it easy😊");
+                    response.put( "","Take it easy😊");
                 }
                 break;
             case 4:
                 response.put("operation", "Multiplication");
                 response.put("result", a * b);
-                response.put("☺The Elephant In The Room👌😢");
+                response.put("","☺The Elephant In The Room👌😢");
                 break;
             case 5:
                 response.put("operation", "Modulo");
@@ -51,7 +51,7 @@ public class CalculatorController {
                     response.put("error", "Invalid division");
                 } else {
                     response.put("result", a % b);
-                    response.put("In my Opinion");
+                    response.put("","In my Opinion");
                 }
                 break;
             default:
