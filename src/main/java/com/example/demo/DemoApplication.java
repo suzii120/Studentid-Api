@@ -22,8 +22,8 @@ public class DemoApplication {
 
     @GetMapping(value = "/pattern", produces = "text/plain")
     public String getPattern(
-            @RequestParam(defaultValue = "4") int a,
-            @RequestParam(defaultValue = "5") int b) {
+            @RequestParam(defaultValue = "8") int a,
+            @RequestParam(defaultValue = "9") int b) {
         
         StringBuilder result = new StringBuilder();
 
