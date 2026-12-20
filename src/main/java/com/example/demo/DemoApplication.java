@@ -19,6 +19,10 @@ public class DemoApplication {
     public static void main(String[] args) {
         SpringApplication.run(DemoApplication.class, args);
     }
+    @GetMapping("/ping")
+    public String ping() {
+        return "OK";
+    }
 
     @GetMapping(value = "/pattern", produces = "text/plain")
     public String getPattern(
