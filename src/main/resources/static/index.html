@@ -105,13 +105,14 @@
 
         try {
             const response = await fetch(`/calculate?a=${a}&b=${b}&operator=${operator}`);
-            const text = await response.text();
-            resultBox.textContent = text;
+          const data = await response.json();
+            if (data.error) {
+                resultBox.textContent = data.error;
+            } else {
+                resultBox.textContent = `${data.result}\n${data[""] || ""}`;
+            }
         } catch (error) {
             resultBox.textContent = "Error connecting to API";
         }
     }
 </script>
-
-</body>
-</html>
