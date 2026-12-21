@@ -1,8 +1,9 @@
-
-package com.example.demo;
-
 public interface NotificationService {
 
-    void sendNotification();
+    void sendEmail();
+
+    void sendSms();
+
+    void showPopup();
 
 }
