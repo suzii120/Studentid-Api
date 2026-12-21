@@ -48,7 +48,25 @@ public class DemoApplication {
     }
 
     @GetMapping("/history")
+    
     public List<PatternRecord> getHistory() {
         return repository.findAll();
     }
+   
+    
+
+    @GetMapping("/order")
+    public String placeOrder(@RequestParam(defaultValue = "email") String type) {
+        NotificationService notification = switch (type.toLowerCase()) {
+            case "sms" -> new SmsService();
+            case "popup" -> new PopUpNotificationService();
+            default -> new EmailService();
+        };
+
+        OrderService order = new OrderService(notification);
+        order.placeOrder();
+
+        return "Order placed! (" + type.toUpperCase() + " notification sent)";
+    }
 }
+
